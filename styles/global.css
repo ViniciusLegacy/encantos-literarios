@@ -50,4 +50,14 @@
 
 html {
     color: var(--text-body);
+    background-color: var(--shape-background);
+}
+
+img {
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-title);
 }
