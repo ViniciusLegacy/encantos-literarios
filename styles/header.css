@@ -4,6 +4,9 @@ header {
     align-items: center;
     padding: 1.25rem 1.25rem 0;
 
+    position: relative;
+    z-index: 1;
+
     & div:first-child {
         width: 4.0625rem;
         height: 3rem;
@@ -47,7 +50,7 @@ header {
             translate: -50% -50%;
 
             scale: 0;
-            transition: scale 1s ease-in-out;
+            transition: scale 0.9s ease-in-out;
         }
 
         &:hover::before {
