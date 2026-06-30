@@ -30,9 +30,9 @@
     --ff-text: "Raleway", sans-serif;
     --title-lg: bold 1.75rem var(--ff-text);
     --title-md: bold 2.5rem var(--ff-text);
-    --title-sm: bold 2rem var(--ff-text);
+    --title-sm: bold 1.5rem var(--ff-text);
     --title-xs: bold 1 var(--ff-text);
-    --subtitle: 500 2rem/2 var(--ff-text);
+    --subtitle: 500 1rem/2 var(--ff-text);
 
     --body-lg-bold: bold 1.25rem/1.4 var(--ff-text);
     --body-lg-regular: 400 1.25rem/1.4 var(--ff-text);
@@ -41,7 +41,7 @@
     --body-sm-bold: bold .875rem/1.4 var(--ff-text);
     --body-sm-regular: 400 .875rem/1.4 var(--ff-text);
     --body-xs-bold: bold .75rem/1.4 var(--ff-text);
-    --body-xs-regular: 400 .75rem/1.4 var(--ff-text);
+    --body-xs-regular: 400 .625rem/1.4 var(--ff-text);
 
     --button: bold .875rem var(--ff-text);
     --link: 500 .875rem var(--ff-text);
@@ -100,6 +100,9 @@ a {
 @media (width >= 80em) {
     :root {
         --title-lg: bold 3rem var(--ff-text);
+        --title-sm: bold 2rem var(--ff-text);
+        --subtitle: 500 2rem/2 var(--ff-text);
+        --body-xs-regular: 400 .75rem/1.4 var(--ff-text);
     }
 
     body {

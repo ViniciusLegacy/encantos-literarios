@@ -21,6 +21,57 @@ section.hero {
     }
 }
 
+section.hero-text {
+    margin-top: 2rem;
+    margin-inline: auto;
+    padding-block: 5.0625rem;
+    text-align: center;
+    max-width: 20.9375rem;
+    width: 100%;
+
+    position: relative;
+
+    & p, small {
+        font: var(--subtitle);
+
+        opacity: 0;
+
+        & small {
+            font-weight: bold;
+        }
+    }
+
+    & img {
+        width: 2.5rem;
+        height: 2.5rem;
+
+        position: absolute;
+        z-index: 1;
+        scale: 0;
+    }
+
+    & img[src*="spellbook"] {
+        top: 1.75rem;
+        right: 4.625rem;
+
+        transform: rotate(15deg);
+    }
+
+    & img[src*="ouija"] {
+        bottom: 3.125rem;
+        left: 0.875rem;
+
+        transform: rotate(-30deg);
+    }
+
+    & img[src*="crystal"] {
+        bottom: 2rem;
+        right: 1.25rem;
+
+        transform: rotate(15deg);
+    }
+}
+
 @keyframes appear {
     0% {
         opacity: 0;
@@ -47,6 +98,43 @@ section.hero {
 
         & p {
             font: var(--body-lg-regular);
+        }
+    }
+
+    section.hero-text {
+        margin-top: 6rem;
+        margin-inline: auto;
+        padding-block: 7.125rem 9.875rem;
+        max-width: 75rem;
+
+        & p, small {
+            animation-timeline: view(30% 0%);
+        }
+
+        & img {
+            width: 5rem;
+            height: 5rem;
+        }
+
+        & img[src*="spellbook"] {
+            top: .8rem;
+            left: 45%;
+
+            transform: rotate(20deg);
+        }
+
+        & img[src*="ouija"] {
+            bottom: 4.5rem;
+            left: 2.0625rem;
+
+            transform: rotate(99deg);
+        }
+
+        & img[src*="crystal"] {
+            bottom: 4.75rem;
+            right: 2px;
+
+            transform: rotate(-15deg);
         }
     }
 }
