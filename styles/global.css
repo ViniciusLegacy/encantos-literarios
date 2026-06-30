@@ -31,7 +31,7 @@
     --title-lg: bold 1.75rem var(--ff-text);
     --title-md: bold 2.5rem var(--ff-text);
     --title-sm: bold 1.5rem var(--ff-text);
-    --title-xs: bold 1 var(--ff-text);
+    --title-xs: bold 1rem var(--ff-text);
     --subtitle: 500 1rem/2 var(--ff-text);
 
     --body-lg-bold: bold 1.25rem/1.4 var(--ff-text);
@@ -55,6 +55,7 @@ html {
 
 body {
     max-width: 23.4375rem;
+    height: 100vh;
 }
 
 img {
@@ -64,6 +65,10 @@ img {
 a {
     text-decoration: none;
     color: var(--text-title);
+}
+
+ul[role="list"] {
+    list-style: none;
 }
 
 .background {
@@ -85,6 +90,10 @@ a {
 
         animation: appearBackground 3s ease forwards;
     }
+}
+
+.desktop-only {
+    display: none;
 }
 
 @keyframes appearBackground {
@@ -111,5 +120,9 @@ a {
 
     .background {
         height: 59.25rem;
+    }
+
+    .desktop-only {
+        display: initial;
     }
 }
