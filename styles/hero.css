@@ -32,14 +32,17 @@ section.hero-text {
     position: relative;
     z-index: 1;
 
-    & p, small {
+    & p span small {
+        font-weight: bold;
+    }
+
+    & p span, p small {
         font: var(--subtitle);
 
         opacity: 0;
 
-        & small {
-            font-weight: bold;
-        }
+        animation: halfAppear ease forwards;
+        animation-timeline: view(30% 30%);
     }
 
     & img {
@@ -52,21 +55,21 @@ section.hero-text {
     }
 
     & img[src*="spellbook"] {
-        top: 1.75rem;
+        top: -1rem;
         right: 4.625rem;
 
         transform: rotate(15deg);
     }
 
     & img[src*="ouija"] {
-        bottom: 3.125rem;
+        bottom: 1rem;
         left: 0.875rem;
 
         transform: rotate(-30deg);
     }
 
     & img[src*="crystal"] {
-        bottom: 2rem;
+        bottom: .5rem;
         right: 1.25rem;
 
         transform: rotate(15deg);
@@ -111,6 +114,69 @@ section.hero-text {
     }
 }
 
+section.hero-text:hover {
+    & p span, p small {
+        opacity: 0.5;
+    }
+
+    & p .first {
+        animation: hoverAppear 0.9s ease forwards;
+
+        & small {
+            color: var(--blue-light);
+            animation: hoverAppear 0.9s ease forwards;
+        }
+    }
+
+    & p .second {
+        animation: hoverAppear 0.9s 1s ease forwards;
+
+        & small {
+            color: var(--blue-light);
+            animation: hoverAppear 0.9s 1s ease forwards;
+        }
+    }
+
+    & p .third {
+        animation: hoverAppear 0.9s 2s ease forwards;
+
+        & small {
+            color: var(--blue-light);
+            animation: hoverAppear 0.9s 2s ease forwards;
+        }
+    }
+
+    & img[src*="spellbook"] {
+        animation: hoverAppearImage 0.9s forwards;
+
+        transition: transform 0.9s ease;
+
+        &:hover {
+            transform: scale(1.2) rotate(15deg);
+        }
+    }
+
+    & img[src*="ouija"] {
+        animation: hoverAppearImage 0.9s 1s forwards;
+
+        transition: transform 0.9s ease;
+
+        &:hover {
+            transform: scale(1.2) rotate(-30deg);
+        }
+    }
+
+    & img[src*="crystal"] {
+        animation: hoverAppearImage 0.9s 2s forwards;
+
+        transition: transform 0.9s ease;
+
+        &:hover {
+            transform: scale(1.2) rotate(15deg);
+        }
+    }
+}
+
 @keyframes appear {
     0% {
         opacity: 0;
@@ -122,6 +188,36 @@ section.hero-text {
 
     100% {
         opacity: 1;
+    }
+}
+
+@keyframes halfAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 0.5;
+    }
+}
+
+@keyframes hoverAppear {
+    0% {
+        opacity: 0.5;
+    }
+    
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes hoverAppearImage {
+    from {
+        scale: 0;
+    }
+    
+    to {
+        scale: 1;
     }
 }
 
@@ -145,10 +241,6 @@ section.hero-text {
         margin-inline: auto;
         padding-block: 7.125rem 9.875rem;
         max-width: 75rem;
-
-        & p, small {
-            animation-timeline: view(30% 0%);
-        }
 
         & img {
             width: 5rem;
@@ -218,6 +310,30 @@ section.hero-text {
                 height: 30.6875rem;
 
                 filter: blur(20.875rem);
+            }
+        }
+    }
+
+    section.hero-text:hover {
+
+        & img[src*="spellbook"] {
+
+            &:hover {
+                transform: scale(1.2) rotate(20deg);
+            }
+        }
+
+        & img[src*="ouija"] {
+
+            &:hover {
+                transform: scale(1.2) rotate(99deg);
+            }
+        }
+
+        & img[src*="crystal"] {
+
+            &:hover {
+                transform: scale(1.2) rotate(-15deg);
             }
         }
     }
