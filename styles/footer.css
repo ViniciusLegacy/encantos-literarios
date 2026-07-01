@@ -1,0 +1,219 @@
+footer {
+    background: url(../assets/images/book-trace-background.png) no-repeat center;
+    background-size: cover;
+
+    display: flex;
+    flex-direction: column;
+    padding-inline: 2rem;
+    padding-bottom: 2.375rem;
+
+    & .brand > img {
+        width: 9.875rem;
+        height: 2.5rem;
+    }
+
+    & .brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-block: 6.125rem 2.5rem;
+
+        & > :nth-child(2) {
+            width: 100%;
+            height: 2px;
+            margin-block: 0.75rem;
+
+            background-color: var(--shape-stroke);
+        }
+
+        & .socials {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .75rem;
+
+            & a {
+                width: 2.5rem;
+                height: 2.5rem;
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 5rem;
+
+                position: relative;
+
+                & div {
+                    width: 1.5rem;
+                    height: 1.5rem;
+
+                    position: relative;
+                    z-index: 1;
+                }
+
+                &::before {
+                    content: "";
+
+                    width: inherit;
+                    height: inherit;
+                    border-radius: inherit;
+
+                    background-color: var(--shape-stroke);
+
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+
+                    transform: scale(0);
+                    transition: transform 200ms;
+                }
+            }
+
+            & a:hover::before {
+                transform: scale(1);
+            }
+
+            & :nth-child(1) {
+
+                & div {
+                    background-image: url(../assets/icons/instagram-blue.svg);
+                }
+
+                &:hover {
+
+                    & div {
+                        background-image: url(../assets/icons/instagram.svg);
+                        transform: scale(1.1);
+                    }
+                }
+            }
+
+            & :nth-child(2) {
+
+                & div {
+                    background-image: url(../assets/icons/twitter-blue.svg);
+                }
+
+                &:hover {
+
+                    & div {
+                        background-image: url(../assets/icons/twitter.svg);
+                        transform: scale(1.1);
+                    }
+                }
+            }
+
+            & :nth-child(3) {
+
+                & div {
+                    background-image: url(../assets/icons/facebook-blue.svg);
+                }
+
+                &:hover {
+
+                    & div {
+                        background-image: url(../assets/icons/facebook.svg);
+                        transform: scale(1.1);
+                    }
+                }
+            }
+
+            & :nth-child(4) {
+
+                & div {
+                    background-image: url(../assets/icons/discord-blue.svg);
+                }
+
+                &:hover {
+
+                    & div {
+                        background-image: url(../assets/icons/discord.svg);
+                        transform: scale(1.1);
+                    }
+                }
+            }
+
+            & :nth-child(5) {
+
+                & div {
+                    background-image: url(../assets/icons/whatsapp-blue.svg);
+                }
+
+                &:hover {
+
+                    & div {
+                        background-image: url(../assets/icons/whatsapp.svg);
+                        transform: scale(1.1);
+                    }
+                }
+            }
+
+            & :nth-child(6) {
+
+                & div {
+                    background-image: url(../assets/icons/mail-blue.svg);
+                }
+
+                &:hover {
+
+                    & div {
+                        background-image: url(../assets/icons/mail.svg);
+                        transform: scale(1.1);
+                    }
+                }
+            }
+        }
+    }
+
+    & .links {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        & ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+
+            & li a {
+                font: var(--body-sm-regular);
+                color: var(--blue-light);
+
+                &:hover {
+                    color: var(--text-body);
+                }
+            }
+        }
+
+        & .list-title {
+            font: var(--title-xs);
+
+            display: inline-block;
+            padding-bottom: .5rem;
+        }
+    }
+}
+
+@media (width >= 80em) {
+    footer {
+        flex-direction: row;
+        justify-content: space-between;
+        padding-inline: 10rem;
+        padding-block: 10.625rem;
+
+        & .brand > img {
+            width: 16.5rem;
+            height: 4.125rem;
+        }
+
+        & .brand {
+            padding-block: 0;
+        }
+
+        & .links {
+            justify-content: start;
+            gap: 3.5rem;
+        }
+    }
+}
