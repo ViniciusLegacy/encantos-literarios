@@ -51,11 +51,15 @@
 html {
     color: var(--text-body);
     background-color: var(--shape-background);
+    
+    overflow-x: hidden
 }
 
 body {
-    max-width: 23.4375rem;
+    max-width: 100vw;
     height: 100vh;
+
+    overflow-x: hidden
 }
 
 img {

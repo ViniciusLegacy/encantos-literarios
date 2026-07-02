@@ -50,7 +50,7 @@ header.header {
             translate: -50% -50%;
 
             scale: 0;
-            transition: scale 0.9s ease-in-out;
+            transition: scale 0.9s linear;
         }
 
         &:hover::before {

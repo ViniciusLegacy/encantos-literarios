@@ -141,7 +141,7 @@ section.kit {
             height: 5.3125rem;
 
             animation: slideInPin ease forwards;
-            animation-timeline: view(70% 0%);
+            animation-timeline: view(50% 0%);
         }
 
         & img[src*="arrow-1"] {
