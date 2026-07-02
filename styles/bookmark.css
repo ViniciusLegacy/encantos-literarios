@@ -71,7 +71,7 @@ section.kit {
             width: 3.625rem;
             height: 11.25rem;
 
-            animation: slideInBookmarkYellow 1s ease forwards;
+            animation: slideInBookmarkYellow ease forwards;
             animation-timeline: view(50% 0%);
         }
 
@@ -83,7 +83,7 @@ section.kit {
             width: 3.625rem;
             height: 11.25rem;
 
-            animation: slideInBookmarkPurple 1s ease forwards;
+            animation: slideInBookmarkPurple ease forwards;
             animation-timeline: view(50% 0%);
         }
 
@@ -95,7 +95,7 @@ section.kit {
             height: 3.125rem;
 
             
-            animation: slideInArrowZero 1s ease forwards;
+            animation: slideInArrowZero ease forwards;
             animation-timeline: view(60% 0%);
         }
 
@@ -110,7 +110,7 @@ section.kit {
             top: 50%;
             right: calc(50% - 3rem);
 
-            animation: slideInSpanZero 1s ease forwards;
+            animation: slideInSpanZero ease forwards;
             animation-timeline: view(65% 0%);
         }
 
@@ -121,7 +121,7 @@ section.kit {
             width: 3.625rem;
             height: 0.625rem;
 
-            animation: slideInArrowTwo 1s ease forwards;
+            animation: slideInArrowTwo ease forwards;
             animation-timeline: view(40% 0%);
         }
 
@@ -129,7 +129,7 @@ section.kit {
             top: 50%;
             right: calc(50% - 3rem);
 
-            animation: slideInSpanTwo 1s ease forwards;
+            animation: slideInSpanTwo ease forwards;
             animation-timeline: view(30% 0%);
         }
 
@@ -140,7 +140,7 @@ section.kit {
             width: 4.6875rem;
             height: 5.3125rem;
 
-            animation: slideInPin 1s ease forwards;
+            animation: slideInPin ease forwards;
             animation-timeline: view(70% 0%);
         }
 
@@ -151,7 +151,7 @@ section.kit {
             width: 2.1875rem;
             height: 2.625rem;
 
-            animation: slideInArrowOne 1s ease forwards;
+            animation: slideInArrowOne ease forwards;
             animation-timeline: view(60% 0%);
         }
 
@@ -159,7 +159,7 @@ section.kit {
             top: 50%;
             right: calc(50% - 3rem);
 
-            animation: slideInSpanOne 1s ease forwards;
+            animation: slideInSpanOne ease forwards;
             animation-timeline: view(50% 0%);
         }
     }

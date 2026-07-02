@@ -29,6 +29,10 @@ section.price {
             height: 30px;
         }
 
+        & .scroll-wrapper {
+            min-width: 17rem;
+        }
+
         & .card {
             max-width: 17rem;
             width: 100%;
@@ -145,7 +149,7 @@ section.price {
             }
         }
 
-        & > :nth-child(2) {
+        & > :nth-child(2) .card {
             background-color: var(--shape-hover);
 
             & > :nth-child(1) {
@@ -187,7 +191,7 @@ section.price {
             }
         }
 
-        & > :nth-child(3) {
+        & > :nth-child(3) .card {
 
             & > :nth-child(2) {
                 margin-bottom: 1.5625rem;
@@ -217,25 +221,42 @@ section.price {
 
             scroll-snap-type: none;
 
-            & .card {
+            & .scroll-wrapper {
                 max-width: 18rem;
                 max-height: 26rem;
+            }
+            
+            & .card {
+                width: 100%;
+                height: 100%;
+
+                transition: background-color 0.6s linear;
 
                 & > :nth-child(2) {
                     margin-bottom: 6.1875rem;
                 }
             }
 
+            & .scroll-wrapper:nth-child(3) .card {
+
+                & > :nth-child(2) {
+                    margin-bottom: 2.5rem;
+                }
+            }
+
             & > :nth-child(1) {
                 position: absolute;
-                top: 20rem;
-                left: 12.5rem;
-                
-                transform: rotate(-8deg);
+                top: calc(50% - 26rem/2);
+                left: calc(50% - 18rem/2);
+                scale: 0.5;
+
+                animation: slideInFirstCard ease-out forwards;
+                animation-timeline: view(80% 0%);
             }
 
             & > :nth-child(2) {
-                z-index: 2;
+                position: relative;
+                z-index: 3;
 
                 & > :nth-child(2) {
                     margin-bottom: 4.375rem;
@@ -244,14 +265,12 @@ section.price {
 
             & > :nth-child(3) {
                 position: absolute;
-                top: 20rem;
-                right: 12.5rem;
+                top: calc(50% - 26rem/2);
+                right: calc(50% - 18rem/2);
+                scale: 0.5;
 
-                transform: rotate(8deg);
-
-                & > :nth-child(2) {
-                    margin-bottom: 2.5625rem;
-                }
+                animation: slideInThirdCard ease-out forwards;
+                animation-timeline: view(80% 0%);
             }
 
             & div[class="desktop-only"] {
@@ -266,20 +285,28 @@ section.price {
                 }
 
                 & :nth-child(1) {
-                    top: 2.5rem;
-                    left: 8.5rem;
+                    top: -2.5rem;
+                    left: 28.125rem;
 
                     width: 3.25rem;
                     height: 3.25rem;
 
                     transform: rotate(-8deg);
+                    transition: transform 0.4s linear;
+
+                    animation: slideInTopStarOne ease-out forwards;
+                    animation-timeline: view(40% 0%);
                 }
 
                 & :nth-child(2) {
-                    top: 4.5rem;
-                    left: 8.5rem;
+                    top: -0.5rem;
+                    left: 28rem;
 
                     transform: rotate(-8deg);
+                    transition: transform 0.4s linear;
+
+                    animation: slideInTopStarTwo ease-out forwards;
+                    animation-timeline: view(40% 0%);
                 }
 
                 & :nth-child(3) {
@@ -292,27 +319,88 @@ section.price {
                 }
 
                 & :nth-child(4) {
-                    top: 28.75rem;
-                    right: 11.825rem;
+                    top: 25.5rem;
+                    right: 28.125rem;
 
                     width: 2.875rem;
                     height: 2.875rem;
 
                     transform: rotate(8deg);
+                    transition: transform 0.4s linear;
+
+                    animation: slideInBottomStarOne ease-out forwards;
+                    animation-timeline: view(90% 0%);
                 }
 
                 & :nth-child(5) {
-                    top: 30rem;
-                    right: 13.75rem;
+                    top: 26.25rem;
+                    right: 30.5rem;
 
                     transform: rotate(8deg);
+                    transition: transform 0.4s linear;
+
+                    animation: slideInBottomStarTwo ease-out forwards;
+                    animation-timeline: view(90% 0%);
                 }
+            }
+
+            &:has(.scroll-wrapper:nth-child(1):hover) .scroll-wrapper:nth-child(2) .card,
+            &:has(.scroll-wrapper:nth-child(3):hover) .scroll-wrapper:nth-child(2) .card {
+                background-color: var(--shape-base);
+            }
+
+            &:has(.scroll-wrapper:nth-child(1):hover) {
+
+                & div[class="desktop-only"] {
+                    & :nth-child(1) {
+                        transform: rotate(-20deg);
+                    }
+
+                    & :nth-child(2) {
+                        transform: rotate(6deg);
+                    }
+                }
+
+                & .scroll-wrapper:nth-child(1) {
+                    z-index: 5;
+                }
+            }
+
+            &:has(.scroll-wrapper:nth-child(2):hover) div[class="desktop-only"] {
+
+                & :nth-child(3) {
+                    top: -3.5rem;
+                }
+            }
+
+            &:has(.scroll-wrapper:nth-child(3):hover) {
+
+                & div[class="desktop-only"] {
+                    & :nth-child(4) {
+                        transform: rotate(21deg);
+                    }
+
+                    & :nth-child(5) {
+                        transform: rotate(-20deg);
+                    }
+                }
+
+                & .scroll-wrapper:nth-child(3) {
+                    z-index: 5;
+                }
+            }
+
+            & .card:hover {
+                background-color: var(--shape-hover);
+                box-shadow: 0px 0px 66px rgba(53, 139, 185, 0.1);
+
+                transform: translateY(-10px);
             }
         }
 
         & .blur {
-            
             z-index: -2;
+
             & div {
                 width: 59rem;
                 height: 59rem;
@@ -336,6 +424,60 @@ section.price {
             background: url(../assets/images/pricing-background.png) no-repeat center;
             background-size: cover;
         }
+    }
 
+    @keyframes slideInFirstCard {
+
+        100% {
+            top: 20rem;
+            left: 14.5rem;
+            transform: rotate(-8deg);
+
+            scale: 1;
+        }
+    }
+
+    @keyframes slideInThirdCard {
+
+        100% {
+            top: 20rem;
+            right: 14.5rem;
+            transform: rotate(8deg);
+
+            scale: 1;
+        }
+    }
+
+    @keyframes slideInTopStarOne {
+
+        100% {
+            top: 2.5rem;
+            left: 10.5rem;
+            
+        }
+    }
+
+    @keyframes slideInTopStarTwo {
+
+        100% {
+            top: 4.5rem;
+            left: 10.5rem;
+        }
+    }
+
+    @keyframes slideInBottomStarOne {
+
+        100% {
+            top: 28.75rem;
+            right: 13.825rem; 
+        }
+    }
+
+    @keyframes slideInBottomStarTwo {
+
+        100% {
+            top: 30rem;
+            right: 15.75rem;
+        }
     }
 }
